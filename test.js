@@ -167,8 +167,8 @@ test('fields are mismatch: too many fields', async t => {
 	const csvData = await CSVFileValidator(CSVInvalidFileTooManyFields, { headers: [CSVConfig.headers[0]] });
 
 	t.is(csvData.inValidData.length, 1);
-	t.is(csvData.inValidData[0].message, 'Number of fields mismatch: expected 1 fields but parsed 3. In the row 1')
-	t.is(csvData.inValidData[0].rowIndex, 1)
+	t.is(csvData.inValidData[0].message, 'Number of fields mismatch: expected 1 fields but parsed 3. In the row 2')
+	t.is(csvData.inValidData[0].rowIndex, 2)
 	t.is(csvData.data.length, 1);
 });
 
@@ -176,7 +176,7 @@ test('fields are mismatch: not enough fields', async t => {
 	const csvData = await CSVFileValidator(CSVInvalidFileNotEnoughFields, { headers: [CSVConfig.headers[5], CSVConfig.headers[0], CSVConfig.headers[1]] });
 
 	t.is(csvData.inValidData.length, 3);
-	t.is(csvData.inValidData[0].message, 'Number of fields mismatch: expected 3 fields but parsed 2. In the row 1');
-	t.is(csvData.inValidData[0].rowIndex, 1)
+	t.is(csvData.inValidData[0].message, 'Number of fields mismatch: expected 3 fields but parsed 2. In the row 2');
+	t.is(csvData.inValidData[0].rowIndex, 2)
 	t.is(csvData.data.length, 2);
 });
